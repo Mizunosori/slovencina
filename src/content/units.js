@@ -513,3 +513,10 @@ export const units = [
     ],
   },
 ]
+
+// Chapters group lessons on the home screen. Add new lessons to a chapter (or add a chapter).
+export const chapters = [
+  { id: 'first-steps', title: 'First steps', subtitle: 'Sounds, greetings, names and numbers', units: ['sounds', 'greetings', 'introductions', 'numbers'] },
+  { id: 'out-and-about', title: 'Out and about', subtitle: 'Cafés, shops and getting around', units: ['cafe', 'shopping', 'travel'] },
+  { id: 'time-and-people', title: 'Time and people', subtitle: 'Plans, work, family and interests', units: ['time', 'about'] },
+]

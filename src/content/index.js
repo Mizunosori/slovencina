@@ -1,6 +1,6 @@
-import { units } from './units.js'
+import { units, chapters } from './units.js'
 
-export { units }
+export { units, chapters }
 export const allPhrases = units.flatMap(u => u.phrases.map(p => ({ ...p, unit: u.id })))
 export const phraseById = Object.fromEntries(allPhrases.map(p => [p.id, p]))
 export const unitById = Object.fromEntries(units.map(u => [u.id, u]))
