@@ -174,3 +174,11 @@ button.card { width: 100%; text-align: left; cursor: pointer; }
 .chapter-body { display: flex; flex-direction: column; gap: 8px; }
 .unit.current { border-color: var(--c-primary); box-shadow: 0 0 0 1px var(--c-primary) inset; }
 .eyebrow .muted { text-transform: none; letter-spacing: 0; font-weight: 600; }
+
+/* Words screen */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--c-line); background: var(--c-card); font-weight: 650; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.filter.on { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+:root.van-theme-dark .filter.on { color: #0e1524; }
+.filter-n { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--c-accent); color: #fff; }
+.vocab-group .chapter-head { padding-left: 2px; }

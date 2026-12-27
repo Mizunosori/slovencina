@@ -5,6 +5,7 @@ import { state, dueIds, rate, nextDue } from '../store.js'
 import { play, stop } from '../audio.js'
 import { formatDay } from '../util.js'
 
+const props = defineProps({ ids: { type: Array, default: null } })
 const emit = defineEmits(['learn'])
 const queue = ref([])
 const i = ref(0)
@@ -16,7 +17,7 @@ const item = computed(() => queue.value[i.value])
 const card = computed(() => (item.value ? phraseById[item.value.id] : null))
 
 function start() {
-  const ids = dueIds(20)
+  const ids = props.ids?.length ? props.ids.slice(0, 15) : dueIds(20)
   total.value = ids.length
   queue.value = ids.map(id => ({ id, dir: Math.random() < 0.5 ? 'listen' : 'read', again: false }))
   i.value = 0
@@ -36,7 +37,7 @@ onBeforeUnmount(stop)
 </script>
 
 <template>
-  <header class="page-head"><div><h1>Review</h1><p class="muted">Words come back just before you forget them</p></div></header>
+  <header class="page-head"><div><h1>{{ ids?.length ? 'Practise' : 'Review' }}</h1><p class="muted">{{ ids?.length ? 'Your trickiest words' : 'Words come back just before you forget them' }}</p></div></header>
 
   <section v-if="!hasCards" class="card center empty">
     <h2>Nothing to review yet</h2>

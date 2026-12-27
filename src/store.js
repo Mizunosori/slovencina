@@ -85,6 +85,13 @@ export function rate(id, good) {
   markDay()
 }
 
+export function trickyIds() {
+  return Object.entries(state.cards)
+    .filter(([, c]) => c.box <= 1)
+    .sort((a, b) => a[1].box - b[1].box)
+    .map(([id]) => id)
+}
+
 export function status(id) {
   const c = state.cards[id]
   if (!c) return 'new'

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import HomeView from './components/HomeView.vue'
 import ReviewView from './components/ReviewView.vue'
 import VocabView from './components/VocabView.vue'
@@ -9,7 +9,11 @@ import { dueCount } from './store.js'
 
 const tab = ref('learn')
 const lesson = ref(null)
+const practice = ref(null)
 const due = computed(() => dueCount())
+
+function practise(ids) { practice.value = ids; tab.value = 'review' }
+watch(tab, t => { if (t !== 'review') practice.value = null })
 
 function open(unit) { lesson.value = unit; window.scrollTo(0, 0) }
 function close() { lesson.value = null; window.scrollTo(0, 0) }
@@ -21,8 +25,8 @@ function close() { lesson.value = null; window.scrollTo(0, 0) }
     <template v-else>
       <main class="view">
         <HomeView v-if="tab === 'learn'" @start="open" @review="tab = 'review'" />
-        <ReviewView v-else-if="tab === 'review'" @learn="tab = 'learn'" />
-        <VocabView v-else-if="tab === 'words'" />
+        <ReviewView v-else-if="tab === 'review'" :ids="practice" @learn="tab = 'learn'" />
+        <VocabView v-else-if="tab === 'words'" @practise="practise" />
         <ProfileView v-else />
       </main>
       <van-tabbar v-model="tab" fixed placeholder safe-area-inset-bottom>
