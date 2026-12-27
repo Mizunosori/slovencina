@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { play } from '../../audio.js'
+import Marked from '../Marked.vue'
 
 const props = defineProps({ unit: { type: Object, required: true } })
 const emit = defineEmits(['next'])
@@ -16,7 +17,7 @@ onMounted(() => play(p.value.sk))
   <section>
     <p class="eyebrow">Listen and learn · {{ i + 1 }} of {{ unit.phrases.length }}</p>
     <div class="card phrase-card">
-      <div class="phrase-sk">{{ p.sk }}</div>
+      <div class="phrase-sk"><Marked :text="p.mark ?? p.sk" /></div>
       <div class="say" aria-label="Pronunciation">{{ p.say }}</div>
       <div class="phrase-en">{{ p.en }}</div>
       <p v-if="p.note" class="note">{{ p.note }}</p>

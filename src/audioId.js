@@ -1,6 +1,6 @@
 // Shared by the app and the audio build script: maps a Slovak text to its sound file name.
 export function ttsText(sk) {
-  return sk.replace(/…/g, '').replace(/\s+/g, ' ').trim()
+  return sk.replace(/[…*]/g, '').replace(/\s+/g, ' ').trim()
 }
 
 export function audioId(sk) {

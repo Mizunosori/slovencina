@@ -10,6 +10,8 @@ import SpeakStep from './lesson/SpeakStep.vue'
 import BuildStep, { canBuild } from './lesson/BuildStep.vue'
 import DialogStep from './lesson/DialogStep.vue'
 import TogetherStep from './lesson/TogetherStep.vue'
+import ExplainStep from './lesson/ExplainStep.vue'
+import DrillStep from './lesson/DrillStep.vue'
 
 const props = defineProps({ unit: { type: Object, required: true } })
 const emit = defineEmits(['close'])
@@ -17,17 +19,18 @@ const emit = defineEmits(['close'])
 const hard = ref(new Set())
 const i = ref(0)
 
+const LABELS = { intro: 'Overview', explain: 'Rules', learn: 'Learn', drill: 'Practice', quiz: 'Quiz', speak: 'Say it', build: 'Build', dialog: 'Conversation', together: 'Together' }
+const DEFAULT = ['intro', 'learn', 'quiz', 'speak', 'build', 'dialog', 'together']
 const steps = computed(() => {
-  const s = [
-    { t: 'intro', label: 'Overview' },
-    { t: 'learn', label: 'Learn' },
-    { t: 'quiz', label: 'Quiz' },
-    { t: 'speak', label: 'Say it' },
-  ]
-  if (canBuild(props.unit)) s.push({ t: 'build', label: 'Build' })
-  if (props.unit.dialog) s.push({ t: 'dialog', label: 'Conversation' })
-  s.push({ t: 'together', label: 'Together' })
-  return s
+  const ok = {
+    build: canBuild(props.unit),
+    dialog: !!props.unit.dialog,
+    explain: !!props.unit.explain?.length,
+    drill: !!props.unit.drills?.length,
+  }
+  return (props.unit.steps ?? DEFAULT)
+    .filter(t => ok[t] ?? true)
+    .map(t => ({ t, label: LABELS[t] }))
 })
 const cur = computed(() => steps.value[i.value])
 const pct = computed(() => Math.round((i.value / steps.value.length) * 100))
@@ -58,6 +61,8 @@ onBeforeUnmount(stop)
     </header>
     <main class="view lesson-body">
       <IntroStep v-if="cur.t === 'intro'" :unit="unit" @next="next" />
+      <ExplainStep v-else-if="cur.t === 'explain'" :unit="unit" @next="next" />
+      <DrillStep v-else-if="cur.t === 'drill'" :unit="unit" @next="next" />
       <LearnStep v-else-if="cur.t === 'learn'" :key="'l'" :unit="unit" @next="next" />
       <QuizStep v-else-if="cur.t === 'quiz'" :unit="unit" @hard="addHard" @next="next" />
       <SpeakStep v-else-if="cur.t === 'speak'" :unit="unit" @hard="addHard" @next="next" />
