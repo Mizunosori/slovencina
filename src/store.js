@@ -98,7 +98,7 @@ export function exportData() {
 export function importData(text) {
   const s = JSON.parse(text)
   if (!s || s.v !== 1 || typeof s.cards !== 'object' || typeof s.done !== 'object') {
-    throw new Error('This is not a Hovor backup.')
+    throw new Error('This is not a SlowLingo backup.')
   }
   const { app, ...rest } = s
   void app

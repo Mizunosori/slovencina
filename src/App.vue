@@ -17,7 +17,6 @@ function close() { lesson.value = null; window.scrollTo(0, 0) }
 
 <template>
   <div class="app">
-    <div class="flag" aria-hidden="true"></div>
     <LessonView v-if="lesson" :key="lesson.id" :unit="lesson" @close="close" />
     <template v-else>
       <main class="view">

@@ -31,7 +31,7 @@ const toggle = c => { toggled.value = { ...toggled.value, [c.id]: !isOpen(c) } }
 <template>
   <header class="page-head">
     <div>
-      <h1>Hovor</h1>
+      <h1>SlowLingo</h1>
       <p class="muted">Speak Slovak from day one</p>
     </div>
     <div class="chip" :class="{ on: days > 0 }" :title="days + ' day streak'">

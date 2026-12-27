@@ -1,4 +1,4 @@
-/* Design plan: phone-first, one column. Slovak-flag blue as the single brand colour,
+/* Design plan: phone-first, one column. blue as the single brand colour,
    red used sparingly for stress and mistakes. System fonts so it works offline. */
 :root {
   --c-bg: #f2f5fa;
@@ -50,7 +50,6 @@ h2 { font-size: 21px; line-height: 1.2; font-weight: 750; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
 
 .app { max-width: 560px; margin: 0 auto; min-height: 100vh; position: relative; }
-.flag { height: 5px; background: linear-gradient(90deg, #fff 0 33.3%, #0b4ea2 33.3% 66.6%, #ee1c25 66.6%); border-bottom: 1px solid var(--c-line); }
 .view { padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
 .muted { color: var(--c-muted); }
 .center { text-align: center; }

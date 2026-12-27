@@ -1,4 +1,4 @@
-# Hovor: Slovak from day one
+# SlowLingo: Slovak from day one
 
 Offline-capable mobile web app (Vue 3, Vant, Vite, PWA) for English speakers learning Slovak.
 The interface is in English. Lessons, dialogs and sound files are included.

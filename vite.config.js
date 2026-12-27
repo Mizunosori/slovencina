@@ -10,8 +10,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Hovor: Slovak from day one',
-        short_name: 'Hovor',
+        name: 'SlowLingo: Slovak from day one',
+        short_name: 'SlowLingo',
         description: 'Learn to speak Slovak from the first lesson. Works offline.',
         lang: 'en',
         theme_color: '#0b4ea2',
